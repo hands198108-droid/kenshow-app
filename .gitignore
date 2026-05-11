@@ -1,0 +1,34 @@
+# API Keys
+.env
+.env.local
+*.key
+*.pem
+
+# Configuration files
+config/local.json
+config/secret.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Logs
+*.log
+logs/

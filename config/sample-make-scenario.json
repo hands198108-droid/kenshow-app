@@ -1,0 +1,47 @@
+{
+  "name": "懸賞アプリ - AI自動コメント生成",
+  "description": "RSSフィードから懸賞情報を取得し、Google Geminiでコメント生成、Google Sheetsに保存",
+  "modules": [
+    {
+      "id": 1,
+      "type": "RSS",
+      "action": "Watch RSS feed items",
+      "settings": {
+        "url": "https://www.ken-kaku.com/RSS/index_new.xml",
+        "maxResults": 10
+      }
+    },
+    {
+      "id": 2,
+      "type": "Google Gemini",
+      "action": "Generate content",
+      "settings": {
+        "prompt": "あなたは懸賞応募の達人です。\n\n以下の商品に対して\n当たりやすそうな自然なコメントを\n30文字以内で作成してください。\n\n商品名：\n{{title}}\n\nカテゴリ：\n{{category}}",
+        "temperature": 0.7,
+        "maxTokens": 100
+      }
+    },
+    {
+      "id": 3,
+      "type": "Google Sheets",
+      "action": "Add a row",
+      "settings": {
+        "spreadsheetId": "YOUR_SPREADSHEET_ID",
+        "sheetName": "Sheet1",
+        "mapping": {
+          "A": "{{title}}",
+          "B": "{{link}}",
+          "C": "2026/06/01",
+          "D": "{{category}}",
+          "E": "{{generatedComment}}",
+          "F": "応募する"
+        }
+      }
+    }
+  ],
+  "scheduling": {
+    "enabled": true,
+    "interval": "1 hour",
+    "timezone": "Asia/Tokyo"
+  }
+}
